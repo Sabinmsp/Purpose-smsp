@@ -1,37 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import { formatElapsed, useGame } from "@/components/GameProvider";
-
-const PhaserGame = dynamic(() => import("@/game/PhaserGame"), {
-  ssr: false,
-});
+import { useGame } from "@/components/GameProvider";
 
 export default function LocationScene() {
-  const { location, status, elapsedSeconds } = useGame();
-  const badgeTime =
-    status === "in-progress" ? formatElapsed(elapsedSeconds) : location.mockDuration;
+  const { location, locations, setLocation } = useGame();
 
   return (
     <section className="px-4">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="text-[12px] font-semibold tracking-[0.08em] text-zinc-200">
-          <span className="mr-1">{location.icon}</span>
-          {location.name.toUpperCase()} • {location.mockTime}
-        </p>
-        <span
-          className="rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-[0.04em]"
-          style={{
-            color: location.accent,
-            background: location.accentSoft,
-          }}
-        >
-          {location.category} • {location.activity} • {badgeTime}
-        </span>
-      </div>
-
-      <div className="relative h-[min(34vh,240px)] min-h-[176px] overflow-hidden rounded-[18px] bg-black">
+      <div className="relative h-[min(36vh,250px)] min-h-[180px] overflow-hidden rounded-[18px] bg-black">
         <Image
           src={location.image}
           alt={`${location.name} pixel scene`}
@@ -40,7 +17,30 @@ export default function LocationScene() {
           sizes="430px"
           className="object-cover object-[center_62%]"
         />
-        <PhaserGame working={status === "in-progress"} />
+        <p className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white">
+          {location.icon} {location.name}
+        </p>
+      </div>
+
+      <div className="mt-2 flex justify-between gap-1">
+        {locations.map((item) => {
+          const selected = item.id === location.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setLocation(item.id)}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-[16px]"
+              style={{
+                background: selected ? item.accentSoft : "transparent",
+                boxShadow: selected ? `0 0 0 1px ${item.accent}` : "none",
+              }}
+              aria-label={item.name}
+            >
+              {item.icon}
+            </button>
+          );
+        })}
       </div>
     </section>
   );

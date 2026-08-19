@@ -39,21 +39,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-
-      <div className="mt-3 flex items-center gap-4 text-[13px] font-semibold text-zinc-100">
-        <span className="flex items-center gap-1.5">
-          <span className="text-[15px]">🔥</span>
-          {player.streak}
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="text-[15px]">🪙</span>
-          {player.coins.toLocaleString()}
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="text-[15px]">💎</span>
-          {player.gems}
-        </span>
-      </div>
     </header>
   );
 }

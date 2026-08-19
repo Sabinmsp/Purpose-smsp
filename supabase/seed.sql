@@ -1,0 +1,2 @@
+-- Optional local demo only. Do not run this against a real production user.
+-- After signing in as a throwaway account, you can paste values in the app onboarding instead.

@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { useGame } from "@/components/GameProvider";
+import { useClock } from "@/hooks/useClock";
 
 export default function PhoneFrame({ children }: { children: ReactNode }) {
   return (
@@ -19,17 +20,14 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
   );
 }
 
-function toPhoneClock(mockTime: string) {
-  return mockTime.replace(/\s*(AM|PM)$/i, "").trim();
-}
-
 export function StatusBar() {
-  const { location, player } = useGame();
+  const { player } = useGame();
+  const { phoneTime } = useClock();
 
   return (
     <div className="iphone-status">
       <div className="iphone-status-left">
-        <p className="iphone-status-time">{toPhoneClock(location.mockTime)}</p>
+        <p className="iphone-status-time">{phoneTime}</p>
         <span className="iphone-status-level">LV {player.level}</span>
       </div>
       <div className="iphone-island" aria-hidden="true">

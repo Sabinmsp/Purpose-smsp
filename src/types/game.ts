@@ -1,5 +1,5 @@
 export type LocationId = "home" | "university" | "gym" | "work";
-export type TabId = "home" | "world" | "missions" | "journey" | "profile";
+export type TabId = "home" | "missions" | "life";
 export type WinCategory = "mental" | "physical" | "purpose" | "financial";
 export type MissionStatus = "idle" | "in-progress";
 
@@ -48,6 +48,7 @@ export type Player = {
   coins: number;
   gems: number;
   avatar: string;
+  createdAt: string;
   currentState: string;
   futureState: string;
   journeyProgress: number;

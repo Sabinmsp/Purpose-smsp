@@ -3,17 +3,15 @@
 import BottomNavigation from "@/components/BottomNavigation";
 import FourWins from "@/components/FourWins";
 import Header from "@/components/Header";
-import JourneyScreen from "@/components/JourneyScreen";
+import LifeScreen from "@/components/LifeScreen";
 import LocationScene from "@/components/LocationScene";
-import LocationSwitcher from "@/components/LocationSwitcher";
 import MissionCard from "@/components/MissionCard";
 import MissionsScreen from "@/components/MissionsScreen";
 import PhoneFrame, { HomeIndicator, StatusBar } from "@/components/PhoneFrame";
-import ProfileScreen from "@/components/ProfileScreen";
 import { useGame } from "@/components/GameProvider";
 
 export default function GameShell() {
-  const { tab, celebration, dismissCelebration } = useGame();
+  const { tab, loading, celebration, dismissCelebration } = useGame();
 
   return (
     <PhoneFrame>
@@ -22,20 +20,24 @@ export default function GameShell() {
         <Header />
 
         <main className="min-h-0 flex-1 overflow-y-auto pb-2">
-          {tab === "home" ? (
+          {loading ? (
+            <p className="px-5 pt-[max(70px,9cqh)] text-[13px] text-zinc-400">Loading your life...</p>
+          ) : (
             <>
-              <LocationScene />
-              <MissionCard />
-              <FourWins />
+              {tab === "home" ? (
+                <>
+                  <LocationScene />
+                  <MissionCard />
+                  <FourWins />
+                </>
+              ) : null}
+              {tab === "missions" ? <MissionsScreen /> : null}
+              {tab === "life" ? <LifeScreen /> : null}
             </>
-          ) : null}
-          {tab === "world" ? <LocationSwitcher /> : null}
-          {tab === "missions" ? <MissionsScreen /> : null}
-          {tab === "journey" ? <JourneyScreen /> : null}
-          {tab === "profile" ? <ProfileScreen /> : null}
+          )}
         </main>
 
-        <BottomNavigation />
+        {!loading ? <BottomNavigation /> : null}
         <HomeIndicator />
 
         {celebration ? (
