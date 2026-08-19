@@ -59,7 +59,7 @@ function formatElapsed(total: number) {
 
 export function GameProvider({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<TabId>("home");
-  const [locationId, setLocationId] = useState<LocationId>("university");
+  const [locationId, setLocationId] = useState<LocationId>("home");
   const [missions, setMissions] = useState<Mission[]>(initialMissions);
   const [player, setPlayer] = useState<Player>(initialPlayer);
   const [fourWins, setFourWins] = useState<FourWin[]>(initialFourWins);
@@ -98,8 +98,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const current = missions.find((item) => item.id === location.missionId);
     if (!current) return;
 
+    const nextTask = current.tasks[current.progress];
     const nextProgress = Math.min(current.progress + 1, current.target);
-    const awardedXp = current.xpReward;
+    const awardedXp = nextTask?.xp ?? current.xpReward;
     const awardedCoins = current.coinReward;
 
     setMissions((items) =>

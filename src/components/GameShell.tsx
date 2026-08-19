@@ -8,28 +8,23 @@ import LocationScene from "@/components/LocationScene";
 import LocationSwitcher from "@/components/LocationSwitcher";
 import MissionCard from "@/components/MissionCard";
 import MissionsScreen from "@/components/MissionsScreen";
+import PhoneFrame, { HomeIndicator, StatusBar } from "@/components/PhoneFrame";
 import ProfileScreen from "@/components/ProfileScreen";
 import { useGame } from "@/components/GameProvider";
 
 export default function GameShell() {
-  const { tab, location, celebration, dismissCelebration } = useGame();
+  const { tab, celebration, dismissCelebration } = useGame();
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-[#05060a] sm:p-6">
-      <div
-        className="relative flex h-dvh w-full max-w-[440px] flex-col overflow-hidden bg-[#0b0d12] sm:h-[min(900px,100dvh)] sm:rounded-[28px] sm:border sm:border-white/10 sm:shadow-[0_0_80px_rgba(0,0,0,0.45)]"
-        style={{ boxShadow: `inset 0 1px 0 ${location.accentSoft}` }}
-      >
+    <PhoneFrame>
+      <div className="relative flex h-full flex-col bg-[#101218]">
+        <StatusBar />
         <Header />
 
-        <main className="min-h-0 flex-1 overflow-y-auto pb-3">
+        <main className="min-h-0 flex-1 overflow-y-auto pb-2">
           {tab === "home" ? (
             <>
               <LocationScene />
-              <p className="px-4 pt-2 text-[12px] text-zinc-400">
-                Current activity:{" "}
-                <span className="font-medium text-zinc-200">{location.activity}</span>
-              </p>
               <MissionCard />
               <FourWins />
             </>
@@ -41,6 +36,7 @@ export default function GameShell() {
         </main>
 
         <BottomNavigation />
+        <HomeIndicator />
 
         {celebration ? (
           <button
@@ -62,6 +58,6 @@ export default function GameShell() {
           </button>
         ) : null}
       </div>
-    </div>
+    </PhoneFrame>
   );
 }

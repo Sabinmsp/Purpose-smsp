@@ -15,8 +15,8 @@ export const player: Player = {
 };
 
 export const fourWins: FourWin[] = [
-  { id: "mental", label: "Mental", icon: "🧠", current: 2, target: 3 },
-  { id: "physical", label: "Physical", icon: "❤️", current: 1, target: 2 },
-  { id: "purpose", label: "Purpose", icon: "🌱", current: 1, target: 1 },
-  { id: "financial", label: "Financial", icon: "💰", current: 2, target: 3 },
+  { id: "mental", label: "Mental", icon: "🧠", current: 2, target: 3, bar: "#4ade80" },
+  { id: "physical", label: "Physical", icon: "❤️", current: 1, target: 2, bar: "#f87171" },
+  { id: "purpose", label: "Purpose", icon: "🌱", current: 1, target: 1, bar: "#f5c542" },
+  { id: "financial", label: "Financial", icon: "💰", current: 2, target: 3, bar: "#fb923c" },
 ];

@@ -11,6 +11,7 @@ export type Location = {
   image: string;
   activity: string;
   activityLabel: string;
+  category: string;
   mockTime: string;
   mockDuration: string;
   missionId: string;
@@ -23,6 +24,7 @@ export type Location = {
 export type MissionTask = {
   id: string;
   label: string;
+  xp: number;
 };
 
 export type Mission = {
@@ -57,4 +59,5 @@ export type FourWin = {
   icon: string;
   current: number;
   target: number;
+  bar: string;
 };

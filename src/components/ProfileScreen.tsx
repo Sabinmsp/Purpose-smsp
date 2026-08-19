@@ -17,7 +17,7 @@ export default function ProfileScreen() {
           alt={`${player.name} avatar`}
           width={64}
           height={64}
-          className="h-16 w-16 rounded-full object-cover ring-1 ring-white/15"
+          className="h-16 w-16 rounded-[14px] object-cover"
         />
         <div>
           <h2 className="text-[20px] font-semibold tracking-[0.14em] text-white">
